@@ -1,30 +1,31 @@
-/* One dark appearance: deep pine. Green is the action accent; amber is debt status only. */
+/* A dark Wallet-inspired interface: opaque content and translucent navigation. */
 :root {
   color-scheme:dark;
-  --bg:#13231C;
-  --surface:#1B3026;
-  --surface-raised:#263B30;
-  --text:#FAFAF7;
-  --muted:#AFBDB4;
-  --line:#52675B;
-  --field:#60796D;
-  --accent:#3DAF82;
-  --on-accent:#13231C;
-  --positive:#3DAF82;
-  --owed:#E0A458;
-  --tint:#203A2D;
-  --scrim:rgba(0,0,0,.56);
+  --bg:#0D0E10;
+  --surface:#1C1D20;
+  --surface-raised:#292B30;
+  --text:#F5F5F7;
+  --muted:#A9ABB2;
+  --line:#34363B;
+  --field:#656873;
+  --accent:#6EA8FF;
+  --on-accent:#101A2A;
+  --positive:#6AD9A3;
+  --owed:#E4B26F;
+  --tint:#22344C;
+  --scrim:rgba(0,0,0,.55);
   --hero-bg:var(--surface);
   --hero-text:var(--text);
   --hero-positive:var(--positive);
   --hero-line:var(--line);
   --tone-fill:var(--surface-raised);
   --tone-color:var(--muted);
-  --glass-fill:rgba(30,51,41,.78);
-  --glass-edge:rgba(250,250,247,.20);
-  --radius:12px; --radius-surface:18px;
-  --font-body:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-  --font-display:"Fraunces",Georgia,serif;
-  --app-width:420px; --gutter:24px; --tab-height:72px; --nav-inset:8px; --nav-overhang:18px;
-  --nav-clearance:calc(var(--tab-height) + var(--nav-inset) + var(--nav-overhang) + env(safe-area-inset-bottom));
+  --glass-fill:rgba(43,44,49,.72);
+  --glass-edge:rgba(245,245,247,.21);
+  --glass-selection:rgba(245,245,247,.13);
+  --radius:14px; --radius-surface:20px;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --font-display:var(--font-body);
+  --app-width:420px; --gutter:20px; --tab-height:68px; --nav-inset:10px; --nav-overhang:0px;
+  --nav-clearance:calc(var(--tab-height) + var(--nav-inset) + env(safe-area-inset-bottom));
 }

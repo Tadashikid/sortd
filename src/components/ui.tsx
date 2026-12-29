@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState,type ReactNode,type ButtonHTMLAttributes} from 'react';
-import {animate,motion,AnimatePresence,useReducedMotion,useDragControls} from 'motion/react';
+import {animate,motion,AnimatePresence,LayoutGroup,useReducedMotion,useDragControls} from 'motion/react';
 import {createPortal} from 'react-dom';
-import {ArrowLeft,ArrowRight,Check,ChevronRight,Home,Mic,User,Plus,Search,ReceiptText,Plane,Building2,Utensils,Globe,Users,Car,ShoppingBag,Zap,Ticket,Settings,ChartNoAxesColumn,Download,Mail,Copy,Link as LinkIcon,Camera,Trash2,Pen,Eye,EyeOff,ArrowLeftRight,MoreHorizontal,LogOut,RotateCcw,MessageCircle,X,Calendar,Wallet,ScanLine} from 'lucide-react';
+import {ChevronLeft,ArrowRight,Check,ChevronRight,Home,Mic,User,Plus,Search,ReceiptText,Plane,Building2,Utensils,Globe,Users,Car,ShoppingBag,Zap,Ticket,Settings,ChartNoAxesColumn,Download,Mail,Copy,Link as LinkIcon,Camera,Trash2,Pen,Eye,EyeOff,ArrowLeftRight,MoreHorizontal,LogOut,RotateCcw,MessageCircle,X,Calendar,Wallet,ScanLine} from 'lucide-react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {useStore} from '../store';
 import {displayName,handle} from '../domain/demo';
@@ -9,7 +9,7 @@ import {fmt,balanceWords} from '../domain/money';
 import type {Currency,Group} from '../domain/types';
 import {YOU} from '../domain/types';
 import {net,yourDebts} from '../domain/ledger';
-const icons={back:ArrowLeft,arrow:ArrowRight,check:Check,chevron:ChevronRight,home:Home,mic:Mic,user:User,plus:Plus,search:Search,receipt:ReceiptText,plane:Plane,flat:Building2,dinner:Utensils,food:Utensils,globe:Globe,group:Users,car:Car,bag:ShoppingBag,bolt:Zap,ticket:Ticket,settings:Settings,charts:ChartNoAxesColumn,export:Download,invite:Mail,copy:Copy,link:LinkIcon,camera:Camera,trash:Trash2,edit:Pen,eye:Eye,eyeoff:EyeOff,settle:ArrowLeftRight,menu:MoreHorizontal,logout:LogOut,reset:RotateCcw,chat:MessageCircle,close:X,calendar:Calendar,wallet:Wallet,scan:ScanLine};
+const icons={back:ChevronLeft,arrow:ArrowRight,check:Check,chevron:ChevronRight,home:Home,mic:Mic,user:User,plus:Plus,search:Search,receipt:ReceiptText,plane:Plane,flat:Building2,dinner:Utensils,food:Utensils,globe:Globe,group:Users,car:Car,bag:ShoppingBag,bolt:Zap,ticket:Ticket,settings:Settings,charts:ChartNoAxesColumn,export:Download,invite:Mail,copy:Copy,link:LinkIcon,camera:Camera,trash:Trash2,edit:Pen,eye:Eye,eyeoff:EyeOff,settle:ArrowLeftRight,menu:MoreHorizontal,logout:LogOut,reset:RotateCcw,chat:MessageCircle,close:X,calendar:Calendar,wallet:Wallet,scan:ScanLine};
 export type IconName=keyof typeof icons;
 export function Icon({name,size=22}:{name:IconName|string;size?:number}){const Glyph=icons[name as IconName]||ReceiptText;return <Glyph size={size} strokeWidth={1.8} aria-hidden="true"/>}
 export const categoryIcon=(category:string):IconName=>({Food:'food',Transport:'car',Stay:'flat',Groceries:'bag',Utilities:'bolt',Entertainment:'ticket',Shopping:'bag',Other:'receipt'} as Record<string,IconName>)[category]||'receipt';
@@ -28,7 +28,7 @@ function Count({amount,currency}:{amount:number;currency:Currency}){const reduce
 export function BalancePanel({values,label='Your balance',pendingCurrencies=[]}:{values:[Currency,number][];label?:string;pendingCurrencies?:Currency[]}){
  const[first,...rest]=values.length?values:[['INR',0] as [Currency,number]];
  const[cur,n]=first;const wording=(a:number,c:Currency)=>a>0?'You are owed':a<0?'You owe':pendingCurrencies.includes(c)?'Net zero · payments pending':'Settled up';
- return <motion.section className="balance-panel" layout aria-label={label}><div className={'balance-number '+(n>0?'positive':n<0?'owed':'')} aria-label={fmt(n,cur)}><Count amount={n} currency={cur}/></div><p className={'balance-status '+(n>0?'positive':n<0?'owed':'')}>{wording(n,cur)}</p>{rest.map(([c,v])=><div className="currency-line" key={c}><span>{c} · {wording(v,c)}</span><span className={'currency-amount '+(v>0?'positive':v<0?'owed':'')}><Count amount={v} currency={c}/></span></div>)}</motion.section>
+ return <motion.section className="balance-panel" layout aria-label={label}><p className="balance-caption">{label}</p><div className="balance-number" aria-label={fmt(n,cur)}><Count amount={n} currency={cur}/></div><p className={'balance-status '+(n>0?'positive':n<0?'owed':'')}>{wording(n,cur)}</p>{rest.map(([c,v])=><div className="currency-line" key={c}><span>{c} · {wording(v,c)}</span><span className={'currency-amount '+(v>0?'positive':v<0?'owed':'')}><Count amount={v} currency={c}/></span></div>)}</motion.section>
 }
 export function GroupRow({group}:{group:Group}){const{state}=useStore();const nav=useNavigate();return <Row title={group.name} detail={group.members.length+(group.members.length===1?' member':' members')} initial={group.name} end={<Balance amount={net(state,group)[YOU]||0} currency={group.currency} pending={yourDebts(state,group).length>0}/>} onClick={()=>nav('/group/'+group.id)}/>}
 export function Field({label,id,error,hint,children}:{label:string;id:string;error?:string;hint?:string;children:ReactNode}){useEffect(()=>{const control=document.getElementById(id);if(control){const ids=[hint?id+'-hint':'',error?id+'-error':''].filter(Boolean);if(ids.length)control.setAttribute('aria-describedby',ids.join(' '));else control.removeAttribute('aria-describedby');control.setAttribute('aria-invalid',String(!!error))}},[id,error,hint]);return <div className="field"><label htmlFor={id}>{label}</label>{children}{hint&&<p className="field-hint" id={id+'-hint'}>{hint}</p>}{error&&<p className="field-error" id={id+'-error'} role="alert">{error}</p>}</div>}
@@ -45,14 +45,20 @@ function useAskDemo(){
  const reduce=useReducedMotion();
  return ()=>showModal({title:'Ask Sortd',content:<div className="listen"><motion.div className="listen-mic" animate={reduce?undefined:{scale:[1,1.07,1]}} transition={{repeat:Infinity,duration:1.8}}><Icon name="mic" size={38}/></motion.div><h2>Listening...</h2><p className="muted">Demo only. Your microphone is not accessed.</p><div className="phrase-list">{['Who owes me?','I paid 600 for dinner','Split cab with Raj'].map(x=><p key={x}>{x}</p>)}</div><Button onClick={closeModal}>Close</Button></div>});
 }
+function TabGlyph({name}:{name:string}){
+ return <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor">
+ {name==='home'&&<path d="M2.8 10.1 10.8 3.3a1.85 1.85 0 0 1 2.4 0l8 6.8a1.28 1.28 0 0 1-.82 2.25h-1.1v7.45c0 .94-.76 1.7-1.7 1.7H14v-6h-4v6H6.42c-.94 0-1.7-.76-1.7-1.7v-7.45H3.62a1.28 1.28 0 0 1-.82-2.25Z"/>}
+ {name==='groups'&&<><circle cx="8.2" cy="7.1" r="3.3"/><circle cx="16.7" cy="8.1" r="2.7"/><path d="M2.3 19.1c0-3.5 2.5-6.4 5.9-6.4s5.9 2.9 5.9 6.4v.6c0 .6-.5 1.1-1.1 1.1H3.4c-.6 0-1.1-.5-1.1-1.1Z"/><path d="M15.8 13.8h1c2.7 0 4.9 2.4 4.9 5.3v.5c0 .7-.5 1.2-1.2 1.2h-4.4v-1.7a8.2 8.2 0 0 0-1.7-5.1Z"/></>}
+ {name==='ask'&&<><rect x="8.4" y="2.5" width="7.2" height="12.6" rx="3.6"/><path d="M5.7 11.8v1.2a6.3 6.3 0 0 0 12.6 0v-1.2M12 19.3v3M8.8 22.3h6.4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></>}
+ {name==='profile'&&<><circle cx="12" cy="7.6" r="4.1"/><path d="M4.3 20c0-4.4 3.1-7 7.7-7s7.7 2.6 7.7 7c0 .83-.67 1.5-1.5 1.5H5.8c-.83 0-1.5-.67-1.5-1.5Z"/></>}
+ </svg>
+}
 export function Navigation(){
- const nav=useNavigate(),loc=useLocation(),start=useAskDemo(),reduce=useReducedMotion();
- const profile=loc.pathname.startsWith('/account'),ask=loc.pathname.startsWith('/ask');
- return <nav className="nav glass" aria-label="Main navigation">
- <button type="button" className={'nav-item '+(!profile&&!ask?'active':'')} aria-current={!profile&&!ask?'page':undefined} onClick={()=>nav('/home')}><Icon name="home" size={24}/><span>Home</span></button>
- <button type="button" className="nav-ask" aria-label="Ask" aria-current={ask?'page':undefined} onClick={start}><motion.span whileTap={reduce?undefined:{scale:.94}} className="mic"><Icon name="mic" size={28}/></motion.span><span>Ask</span></button>
- <button type="button" className={'nav-item '+(profile?'active':'')} aria-current={profile?'page':undefined} onClick={()=>nav('/account')}><Icon name="user" size={24}/><span>Profile</span></button>
- </nav>
+ const nav=useNavigate(),loc=useLocation(),reduce=useReducedMotion();
+ const path=loc.pathname;
+ const active=path.startsWith('/account')?'profile':path.startsWith('/ask')?'ask':path.startsWith('/group')||path.startsWith('/expense')?'groups':'home';
+ const tabs=[{id:'home',label:'Home',path:'/home'},{id:'groups',label:'Groups',path:'/groups'},{id:'ask',label:'Ask',path:'/ask'},{id:'profile',label:'Profile',path:'/account'}];
+ return <LayoutGroup id="main-tabs"><nav className="nav glass" aria-label="Main navigation">{tabs.map(t=><button key={t.id} type="button" aria-current={active===t.id?'page':undefined} className={'nav-item '+(active===t.id?'active':'')} onClick={()=>nav(t.path)}>{active===t.id&&<motion.span className="nav-selection" layoutId={reduce?undefined:'selected-tab'} transition={reduce?{duration:0}:{type:'spring',stiffness:480,damping:38}} aria-hidden="true"/>}<TabGlyph name={t.id}/><span>{t.label}</span></button>)}</nav></LayoutGroup>
 }
 export function AskScreen(){
  const start=useAskDemo();
