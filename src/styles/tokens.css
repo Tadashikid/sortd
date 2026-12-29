@@ -8,11 +8,13 @@
   --muted:#A9ABB2;
   --line:#34363B;
   --field:#656873;
-  --accent:#E8E1D5;
-  --on-accent:#1A1814;
+  --accent:#D29AAA;
+  --action-fill:#A85470;
+  --on-action:#F5F5F7;
+  --on-accent:#151014;
   --positive:#6AD9A3;
-  --owed:#E4B26F;
-  --tint:#312E2A;
+  --owed:var(--text);
+  --tint:#33252D;
   --scrim:rgba(0,0,0,.55);
   --hero-bg:var(--surface);
   --hero-text:var(--text);
