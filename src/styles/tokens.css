@@ -1,34 +1,30 @@
-/* Graphite is the sole product appearance. Financial and interaction colors have distinct roles. */
+/* One dark appearance: deep pine. Green is the action accent; amber is debt status only. */
 :root {
-  color-scheme: dark;
-  --bg: #111317;
-  --surface: #1B1F26;
-  --surface-raised: #232831;
-  --text: #F3F5F7;
-  --muted: #A6AFBD;
-  --line: #303640;
-  --field: #626B79;
-  --accent: #83ADFF;
-  --on-accent: #101B30;
-  --positive: #76D9AD;
-  --tint: #202B3D;
-  --scrim: rgba(0,0,0,.62);
-  --hero-bg: var(--surface);
-  --hero-text: var(--text);
-  --hero-positive: var(--positive);
-  --hero-line: var(--line);
-  --coral: #352A2E; --coral-ink: #E7B4AD;
-  --gold: #373227; --gold-ink: #E0C48B;
-  --sky: #26354A; --sky-ink: #A8C8F5;
-  --mint: #23372F; --mint-ink: #95DDBD;
-  --ink: #29313D; --ink-ink: #C0CCDE;
-  --radius:12px; --radius-surface:16px;
-  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-  --font-display:var(--font-body);
-  --app-width:420px; --gutter:24px; --tab-height:64px;
+  color-scheme:dark;
+  --bg:#13231C;
+  --surface:#1B3026;
+  --surface-raised:#263B30;
+  --text:#FAFAF7;
+  --muted:#AFBDB4;
+  --line:#52675B;
+  --field:#60796D;
+  --accent:#3DAF82;
+  --on-accent:#13231C;
+  --positive:#3DAF82;
+  --owed:#E0A458;
+  --tint:#203A2D;
+  --scrim:rgba(0,0,0,.56);
+  --hero-bg:var(--surface);
+  --hero-text:var(--text);
+  --hero-positive:var(--positive);
+  --hero-line:var(--line);
+  --tone-fill:var(--surface-raised);
+  --tone-color:var(--muted);
+  --glass-fill:rgba(30,51,41,.78);
+  --glass-edge:rgba(250,250,247,.20);
+  --radius:12px; --radius-surface:18px;
+  --font-body:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --font-display:"Fraunces",Georgia,serif;
+  --app-width:420px; --gutter:24px; --tab-height:72px; --nav-inset:8px; --nav-overhang:18px;
+  --nav-clearance:calc(var(--tab-height) + var(--nav-inset) + var(--nav-overhang) + env(safe-area-inset-bottom));
 }
-[data-tone=coral]{--tone-fill:var(--coral);--tone-color:var(--coral-ink)}
-[data-tone=gold]{--tone-fill:var(--gold);--tone-color:var(--gold-ink)}
-[data-tone=sky]{--tone-fill:var(--sky);--tone-color:var(--sky-ink)}
-[data-tone=mint]{--tone-fill:var(--mint);--tone-color:var(--mint-ink)}
-[data-tone=ink]{--tone-fill:var(--ink);--tone-color:var(--ink-ink)}

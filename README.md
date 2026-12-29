@@ -23,7 +23,7 @@ Import the GitHub repository as a Vite project. Use `npm run build` and the `dis
 
 ## Interface
 
-The Graphite appearance is intentionally dark-only. The four-tab navigation is Home, Groups, Ask and Profile. The Mono Cut icon is provided as an unmasked SVG and PNG home-screen assets. Ask remains a visual-only prototype.
+The deep-pine appearance is intentionally dark-only. Navigation is Home, Ask and Profile; group management is accessed from Home. Glass is used only on navigation and sheets; group rows and balances use monochromatic styling and semantic positive/debt colors. The Mono Cut icon is provided as an unmasked SVG and PNG home-screen assets. Ask remains a visual-only prototype.
 
 ## Project structure
 

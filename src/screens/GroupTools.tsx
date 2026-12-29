@@ -44,8 +44,8 @@ export function SearchExpenses(){
  return <><div className="screen-heading"><h1>Search expenses</h1><p className="muted">{g.name}</p></div><div className="search-field"><Icon name="search"/><input type="search" aria-label="Search expenses" value={q} onChange={e=>setQ(e.target.value)} placeholder="Title, payer or category"/></div><div className="section">{matches.length?matches.map(e=><ExpenseRow expense={e} key={e.id}/>):<Empty text="No matching expenses." label="Clear search" action={()=>setQ('')}/>}</div></>
 }
 function Bars({values,currency}:{values:[string,number][];currency:Group['currency']}){
- const max=Math.max(1,...values.map(([,v])=>v)),tones=['coral','gold','sky','mint','ink'];
- return <div className="chart-list">{values.map(([k,v],i)=><div className="chart-row" data-tone={tones[i%tones.length]} key={k}><div><span>{k}</span><strong>{fmt(v,currency)}</strong></div><svg viewBox="0 0 300 13" preserveAspectRatio="none" role="img" aria-label={k+' '+fmt(v,currency)}><rect className="bar-track" width="300" height="13" rx="4"/><motion.rect className="bar-value" initial={{width:0}} animate={{width:v/max*300}} transition={{duration:.65,delay:i*.04,ease:'easeOut'}} height="13" rx="4"/></svg></div>)}</div>
+ const max=Math.max(1,...values.map(([,v])=>v));
+ return <div className="chart-list">{values.map(([k,v],i)=><div className="chart-row" key={k}><div><span>{k}</span><strong>{fmt(v,currency)}</strong></div><svg viewBox="0 0 300 13" preserveAspectRatio="none" role="img" aria-label={k+' '+fmt(v,currency)}><rect className="bar-track" width="300" height="13" rx="4"/><motion.rect className="bar-value" initial={{width:0}} animate={{width:v/max*300}} transition={{duration:.65,delay:i*.04,ease:'easeOut'}} height="13" rx="4"/></svg></div>)}</div>
 }
 export function Charts(){
  const{gid=''}=useParams(),{state,toast}=useStore(),nav=useNavigate(),g=state.groups.find(x=>x.id===gid);
