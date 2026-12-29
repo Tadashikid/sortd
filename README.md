@@ -21,6 +21,10 @@ npm run preview
 
 Import the GitHub repository as a Vite project. Use `npm run build` and the `dist` output directory. The app uses hash routes, so refresh and direct links do not need server-side rewrites.
 
+## Interface
+
+The Graphite appearance is intentionally dark-only. The four-tab navigation is Home, Groups, Ask and Profile. The Mono Cut icon is provided as an unmasked SVG and PNG home-screen assets. Ask remains a visual-only prototype.
+
 ## Project structure
 
 - `src/domain/` — types, integer-cent accounting, group debt simplification, demo data and local persistence

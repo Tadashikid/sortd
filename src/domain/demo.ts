@@ -17,7 +17,7 @@ export function seed():State{
  ['friday','Burgers & fries',145000,'you',40,'Food'],['friday','Cinema tickets',112500,'arjun',32,'Entertainment'],['friday','Pizza night',186000,'priya',23,'Food'],['friday','Coffee & dessert',87500,'you',16,'Food'],['friday','Dinner at Church Street',210800,'priya',1,'Food'],
  ['bali','Villa reservation',18500,'you',52,'Stay'],['bali','Airport transfer deposit',4200,'meera',35,'Transport'],['bali','Surf lesson deposit',6400,'you',21,'Entertainment'],['bali','Travel SIM reservation',1800,'meera',10,'Other'],['bali','Temple tour deposit',3800,'you',0,'Entertainment']];
  const expenses:Expense[]=rows.map(([gid,title,total,payer,days,category],i)=>({id:'e'+(i+1),gid,title,total,paid:{[payer]:total},shares:equal(total,groups.find(g=>g.id===gid)!.members),split:'Equal',category,date:dateAgo(days),note:i===0?'Deposit for six people.':'',history:[{label:'Expense added',by:payer,at:dateAgo(days)}]}));
- return {version:1,people:directory.map(x=>({...x})),groups,expenses,settlements:[],profile:{name:'You',username:'you',currency:'INR',theme:'light',palette:'riviera',paletteRevision:3},auth:false,ui:{groupTabs:{},draft:null,scan:null,receipt:null}}
+ return {version:1,people:directory.map(x=>({...x})),groups,expenses,settlements:[],profile:{name:'You',username:'you',currency:'INR',theme:'dark',palette:'graphite',paletteRevision:4},auth:false,ui:{groupTabs:{},draft:null,scan:null,receipt:null}}
 }
 export const normalizeHandle=(x:string)=>x.trim().replace(/^@/,'').toLowerCase();
 export const validHandle=(x:string)=>/^[a-z0-9][a-z0-9._]{2,23}$/.test(x);
@@ -26,7 +26,7 @@ export function newCode(s:State){let c:string;do{c=String(Math.floor(100000+Math
 export function displayName(s:State,id:string){return id===YOU?'You':s.people.find(p=>p.id===id)?.name||'Former member'}
 export const handle=(s:State,id:string)=>id===YOU?s.profile.username:s.people.find(p=>p.id===id)?.username||'';
 export const currencies:Currency[]=['INR','USD'];
-export const palettes:Palette[]=['riviera','blue','forest','copper'];
+export const palettes:Palette[]=['graphite'];
 export function load():State{
  try{
  const r=localStorage.getItem(STORAGE_KEY);if(!r)return seed();
@@ -37,7 +37,7 @@ export function load():State{
  for(const p of s.people.filter(p=>p.id!==YOU)){let base=normalizeHandle(p.username||directory.find(d=>d.id===p.id)?.username||p.name).replace(/[^a-z0-9._]/g,'').slice(0,20);if(!validHandle(base))base='friend';let h=base,i=2;while(assigned.has(h))h=base+i++;assigned.add(h);p.username=h}
  let h=normalizeHandle(s.profile.username||'you');if(!validHandle(h))h='you';const b=h;let i=2;while(assigned.has(h))h=b.slice(0,20)+i++;s.profile.username=h;
  const own=s.people.find(p=>p.id===YOU);if(own){own.name=s.profile.name;own.username=h}
- if(!palettes.includes(s.profile.palette))s.profile.palette='riviera';
+ s.profile.theme='dark';s.profile.palette='graphite';s.profile.paletteRevision=4;
  return s
  }catch{return seed()}
 }

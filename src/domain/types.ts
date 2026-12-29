@@ -1,5 +1,5 @@
 export type Currency = 'INR' | 'USD';
-export type Palette = 'riviera' | 'blue' | 'forest' | 'copper';
+export type Palette = 'graphite' | 'riviera' | 'blue' | 'forest' | 'copper';
 export type Theme = 'light' | 'dark';
 export type Split = 'Equal' | 'Exact' | 'Percent' | 'Shares';
 export type AmountMap = Record<string, number>;
