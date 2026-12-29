@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState,type ReactNode,type ButtonHTMLAttributes} from 'react';
 import {animate,motion,AnimatePresence,LayoutGroup,useReducedMotion,useDragControls} from 'motion/react';
 import {createPortal} from 'react-dom';
-import {ChevronLeft,ArrowRight,Check,ChevronRight,Home,Mic,User,Plus,Search,ReceiptText,Plane,Building2,Utensils,Globe,Users,Car,ShoppingBag,Zap,Ticket,Settings,ChartNoAxesColumn,Download,Mail,Copy,Link as LinkIcon,Camera,Trash2,Pen,Eye,EyeOff,ArrowLeftRight,MoreHorizontal,LogOut,RotateCcw,MessageCircle,X,Calendar,Wallet,ScanLine} from 'lucide-react';
+import {chevronBack,arrowForward,checkmark,chevronForward,homeOutline,micOutline,personOutline,add,search,receiptOutline,airplaneOutline,businessOutline,restaurantOutline,globeOutline,peopleOutline,carOutline,bagHandleOutline,flashOutline,ticketOutline,settingsOutline,barChartOutline,downloadOutline,mailOutline,copyOutline,linkOutline,cameraOutline,trashOutline,createOutline,eyeOutline,eyeOffOutline,swapHorizontalOutline,ellipsisHorizontal,logOutOutline,refreshOutline,chatbubbleEllipsesOutline,close,calendarOutline,walletOutline,scanOutline,home,people,mic,person} from 'ionicons/icons';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {useStore} from '../store';
 import {displayName,handle} from '../domain/demo';
@@ -9,9 +9,15 @@ import {fmt,balanceWords} from '../domain/money';
 import type {Currency,Group} from '../domain/types';
 import {YOU} from '../domain/types';
 import {net,yourDebts} from '../domain/ledger';
-const icons={back:ChevronLeft,arrow:ArrowRight,check:Check,chevron:ChevronRight,home:Home,mic:Mic,user:User,plus:Plus,search:Search,receipt:ReceiptText,plane:Plane,flat:Building2,dinner:Utensils,food:Utensils,globe:Globe,group:Users,car:Car,bag:ShoppingBag,bolt:Zap,ticket:Ticket,settings:Settings,charts:ChartNoAxesColumn,export:Download,invite:Mail,copy:Copy,link:LinkIcon,camera:Camera,trash:Trash2,edit:Pen,eye:Eye,eyeoff:EyeOff,settle:ArrowLeftRight,menu:MoreHorizontal,logout:LogOut,reset:RotateCcw,chat:MessageCircle,close:X,calendar:Calendar,wallet:Wallet,scan:ScanLine};
+// SVG strings are static, MIT-licensed Ionicons bundled locally; nothing is fetched at runtime.
+const icons={back:chevronBack,arrow:arrowForward,check:checkmark,chevron:chevronForward,home:homeOutline,mic:micOutline,user:personOutline,plus:add,search,receipt:receiptOutline,plane:airplaneOutline,flat:businessOutline,dinner:restaurantOutline,food:restaurantOutline,globe:globeOutline,group:peopleOutline,car:carOutline,bag:bagHandleOutline,bolt:flashOutline,ticket:ticketOutline,settings:settingsOutline,charts:barChartOutline,export:downloadOutline,invite:mailOutline,copy:copyOutline,link:linkOutline,camera:cameraOutline,trash:trashOutline,edit:createOutline,eye:eyeOutline,eyeoff:eyeOffOutline,settle:swapHorizontalOutline,menu:ellipsisHorizontal,logout:logOutOutline,reset:refreshOutline,chat:chatbubbleEllipsesOutline,close,calendar:calendarOutline,wallet:walletOutline,scan:scanOutline};
 export type IconName=keyof typeof icons;
-export function Icon({name,size=22}:{name:IconName|string;size?:number}){const Glyph=icons[name as IconName]||ReceiptText;return <Glyph size={size} strokeWidth={1.8} aria-hidden="true"/>}
+function SymbolSVG({source,size=22}:{source:string;size?:number}){
+ const raw=source.slice(source.indexOf(',')+1),svg=raw.startsWith('<svg')?raw:decodeURIComponent(raw);
+ const inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'));
+ return <svg className="symbol-svg" viewBox="0 0 512 512" width={size} height={size} fill="currentColor" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{__html:inner}}/>
+}
+export function Icon({name,size=22}:{name:IconName|string;size?:number}){return <SymbolSVG source={icons[name as IconName]||receiptOutline} size={size}/>}
 export const categoryIcon=(category:string):IconName=>({Food:'food',Transport:'car',Stay:'flat',Groceries:'bag',Utilities:'bolt',Entertainment:'ticket',Shopping:'bag',Other:'receipt'} as Record<string,IconName>)[category]||'receipt';
 export function Avatar({id,large=false}:{id:string;large?:boolean}){const {state}=useStore();const n=id===YOU?state.profile.name:displayName(state,id);return <span className={'avatar '+(large?'large':'')} aria-hidden="true">{n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()}</span>}
 export function AvatarStack({members}:{members:string[]}){const{state}=useStore();return <span className="avatar-stack" aria-label={members.map(x=>displayName(state,x)).join(', ')}>{members.slice(0,6).map(id=><Avatar key={id} id={id}/>)}{members.length>6&&<span className="avatar">+{members.length-6}</span>}</span>}
@@ -46,12 +52,8 @@ function useAskDemo(){
  return ()=>showModal({title:'Ask Sortd',content:<div className="listen"><motion.div className="listen-mic" animate={reduce?undefined:{scale:[1,1.07,1]}} transition={{repeat:Infinity,duration:1.8}}><Icon name="mic" size={38}/></motion.div><h2>Listening...</h2><p className="muted">Demo only. Your microphone is not accessed.</p><div className="phrase-list">{['Who owes me?','I paid 600 for dinner','Split cab with Raj'].map(x=><p key={x}>{x}</p>)}</div><Button onClick={closeModal}>Close</Button></div>});
 }
 function TabGlyph({name}:{name:string}){
- return <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor">
- {name==='home'&&<path d="M2.8 10.1 10.8 3.3a1.85 1.85 0 0 1 2.4 0l8 6.8a1.28 1.28 0 0 1-.82 2.25h-1.1v7.45c0 .94-.76 1.7-1.7 1.7H14v-6h-4v6H6.42c-.94 0-1.7-.76-1.7-1.7v-7.45H3.62a1.28 1.28 0 0 1-.82-2.25Z"/>}
- {name==='groups'&&<><circle cx="8.2" cy="7.1" r="3.3"/><circle cx="16.7" cy="8.1" r="2.7"/><path d="M2.3 19.1c0-3.5 2.5-6.4 5.9-6.4s5.9 2.9 5.9 6.4v.6c0 .6-.5 1.1-1.1 1.1H3.4c-.6 0-1.1-.5-1.1-1.1Z"/><path d="M15.8 13.8h1c2.7 0 4.9 2.4 4.9 5.3v.5c0 .7-.5 1.2-1.2 1.2h-4.4v-1.7a8.2 8.2 0 0 0-1.7-5.1Z"/></>}
- {name==='ask'&&<><rect x="8.4" y="2.5" width="7.2" height="12.6" rx="3.6"/><path d="M5.7 11.8v1.2a6.3 6.3 0 0 0 12.6 0v-1.2M12 19.3v3M8.8 22.3h6.4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"/></>}
- {name==='profile'&&<><circle cx="12" cy="7.6" r="4.1"/><path d="M4.3 20c0-4.4 3.1-7 7.7-7s7.7 2.6 7.7 7c0 .83-.67 1.5-1.5 1.5H5.8c-.83 0-1.5-.67-1.5-1.5Z"/></>}
- </svg>
+ const filled={home,groups:people,ask:mic,profile:person};
+ return <SymbolSVG source={filled[name as keyof typeof filled]||home} size={25}/>
 }
 export function Navigation(){
  const nav=useNavigate(),loc=useLocation(),reduce=useReducedMotion();
